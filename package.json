@@ -1,0 +1,13 @@
+{
+  "name": "ticket",
+  "version": "1.0.0",
+  "description": "Api de gerenciamento de tickets de suporte",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [],
+  "author": "Jader Machado",
+  "license": "ISC"
+}
