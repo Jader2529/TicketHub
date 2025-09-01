@@ -36,10 +36,18 @@ export class Database {
     this.#persist();
   }
 
-  select(table) {
+  select(table, filters) {
     // Pega os dados da tabela
     // Se a tabela não existir, retorna um array vazio
     let data = this.#database[table] ?? [];
+
+    if (filters) {
+      data = data.filter((row) => {
+        return Object.entries(filters).some(([key, value]) => {
+          return row[key].toLowerCase().includes(value.toLowerCase());
+        });
+      });
+    }
 
     // Retorna os dados
     return data;
